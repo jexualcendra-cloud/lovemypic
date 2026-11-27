@@ -1,0 +1,16 @@
+# Desactivar listado de directorios (Directory Listing)
+Options -Indexes
+
+# Bloquear acceso a archivos ocultos (.env, .git, .htaccess) y respaldos (.sql, .bak, .zip)
+<FilesMatch "(^\.|\.(sql|bak|zip|log|ini|sh)$)">
+    Require all denied
+</FilesMatch>
+
+# Cabeceras de Seguridad recomendadas por LocalSec Auditor
+<IfModule mod_headers.c>
+    Header set Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

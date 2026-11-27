@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveMyPic - Free Online Image Compressor, WebP Converter & Resizer</title>
+  <meta name="description" content="Compress, convert to WebP/JPG/PNG, and resize images online for free. 100% private client-side processing in your browser—no uploads required." />
+  <meta name="keywords" content="compress image, convert to webp, resize image online, free image optimizer, tinypng alternative, iloveimg alternative, client-side image compression" />
+  <meta name="author" content="LoveMyPic" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lovemypic.com/" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LoveMyPic" />
+  <meta property="og:title" content="LoveMyPic - Free Online Image Compressor, WebP Converter & Resizer" />
+  <meta property="og:description" content="Reduce JPG, PNG & WebP image sizes by up to 80% directly in your browser. Fast, free, and 100% private." />
+  <meta property="og:url" content="https://lovemypic.com/" />
+  <meta property="og:image" content="https://lovemypic.com/assets/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LoveMyPic - Free Online Image Optimizer" />
+  <meta name="twitter:description" content="Compress, Convert to WebP, and Resize images 100% locally in your browser." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Schema.org Structured Data: WebApplication + FAQPage for Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "LoveMyPic",
+        "url": "https://lovemypic.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online client-side image compressor, WebP converter, and photo resizer."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is LoveMyPic completely free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! LoveMyPic is 100% free with no hidden paywalls, daily limits, or watermarks. You can compress, convert, and resize as many images as you need."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my images uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. LoveMyPic runs entirely inside your web browser using HTML5 Canvas and Web Workers. Your images never leave your computer or phone, guaranteeing maximum privacy and instant speed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I convert my images to WebP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WebP is a modern image format developed by Google that provides superior lossless and lossy compression. WebP reduces file size by up to 35% compared to JPG and between 50% and 80% compared to PNG while maintaining transparency and visual quality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does compressing images reduce their visual quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At our default 80% smart quality setting, compression removes redundant metadata and optimizes color quantization with virtually zero visible difference to the human eye."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I process multiple images at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely. You can drag and drop dozens of images at once and download all optimized results together with a single click using our built-in ZIP archiver."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="home" class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#E5322D] selection:text-white min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       HEADER / NAVBAR (Sticky, Clean, iLovePDF & TinyPNG Inspired)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo: Minimalist Heart + Image Frame Icon -->
+      <a href="index.html" translate="no" class="notranslate flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-[#E5322D] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M12 15.5C12 15.5 8.5 13.2 8.5 10.9C8.5 9.6 9.5 8.7 10.7 8.7C11.4 8.7 12 9.1 12 9.7C12 9.1 12.6 8.7 13.3 8.7C14.5 8.7 15.5 9.6 15.5 10.9C15.5 13.2 12 15.5 12 15.5Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span translate="no" class="notranslate text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+            Love<span class="text-[#E5322D]">MyPic</span>
+          </span>
+          <span class="text-[10px] font-semibold text-slate-400 tracking-wider uppercase mt-0.5">Image Studio</span>
+        </div>
+      </a>
+
+      <!-- Quick Tool Switcher (Desktop & Tablet) -->
+      <nav aria-label="Main Tools" class="hidden md:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/70">
+        <button type="button" data-tool-btn="compress" class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold bg-[#E5322D] text-white shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+          <span data-i18n="nav_compress">Compress Image</span>
+        </button>
+
+        <button type="button" data-tool-btn="convert" class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#E5322D] transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span data-i18n="nav_convert">Convert to WebP</span>
+        </button>
+
+        <button type="button" data-tool-btn="resize" class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#E5322D] transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          <span data-i18n="nav_resize">Resize Image</span>
+        </button>
+      </nav>
+
+      <!-- Language Selector (EN / ES) & Privacy Badge -->
+      <div class="flex items-center gap-3">
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span data-i18n="privacy_pill">100% Client-Side Privacy</span>
+        </span>
+
+        <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200" role="group" aria-label="Language Selector">
+          <button type="button" id="lang-en" class="px-2.5 py-1 text-xs font-bold rounded-md bg-[#E5322D] text-white shadow-sm transition-all">EN</button>
+          <button type="button" id="lang-es" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">ES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Tool Switcher Bar -->
+    <div class="flex md:hidden items-center justify-around gap-1 px-3 py-2 bg-slate-50 border-t border-slate-200/80 overflow-x-auto">
+      <button type="button" data-tool-btn="compress" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#E5322D] text-white whitespace-nowrap">
+        <span data-i18n="nav_compress">Compress Image</span>
+      </button>
+      <button type="button" data-tool-btn="convert" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 whitespace-nowrap">
+        <span data-i18n="nav_convert">Convert to WebP</span>
+      </button>
+      <button type="button" data-tool-btn="resize" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 whitespace-nowrap">
+        <span data-i18n="nav_resize">Resize Image</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE + ADSENSE DESKTOP SIDEBARS
+       ======================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+    <div class="grid grid-cols-1 xl:grid-cols-[180px_1fr_180px] gap-6 items-start">
+
+      <!-- LEFT SIDEBAR ADSENSE (Desktop Only - Non-intrusive) -->
+      <aside class="hidden xl:block sticky top-24">
+        <!-- Espacio Anuncio AdSense -->
+        <div class="ad-slot w-full min-h-[600px] p-3">
+          <span class="ad-badge">AdSense</span>
+          <p class="text-xs font-semibold text-slate-500" data-i18n="ad_label">Advertisement — Google AdSense</p>
+          <p class="text-[11px] text-slate-400 mt-1" data-i18n="ad_sidebar_desc">Skyscraper Ad Unit (160×600)</p>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: CORE IMAGE TOOL & CONTENT -->
+      <div class="w-full max-w-4xl mx-auto">
+
+        <!-- HERO HEADING (ABOVE THE FOLD) -->
+        <section class="text-center mb-6">
+          <span id="hero-badge" class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#E5322D] bg-red-50 border border-red-200/80 px-3 py-1 rounded-full mb-3">
+            SMART LOSSY & LOSSLESS COMPRESSION
+          </span>
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Compress Images with <span class="text-[#E5322D]">Zero Visual Loss</span>
+          </h1>
+          <p id="hero-subtitle" class="mt-2.5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+            Reduce JPG, PNG, and WebP file sizes by up to 80% directly in your browser. Fast, free, and 100% private.
+          </p>
+        </section>
+
+        <!-- TOOL SETTINGS BAR -->
+        <section aria-label="Optimization Settings" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 mb-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+
+            <!-- Quality Slider Control -->
+            <div id="ctrl-box-quality" class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="input-quality" class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="ctrl_quality_label">
+                  Compression Quality
+                </label>
+                <span id="label-quality-val" class="text-xs font-extrabold text-[#E5322D] bg-red-50 px-2 py-0.5 rounded">80%</span>
+              </div>
+              <input id="input-quality" type="range" min="10" max="100" step="5" value="80" class="w-full" />
+              <span class="text-[11px] text-slate-400" data-i18n="ctrl_quality_hint">Recommended: 80% (Best balance of size & quality)</span>
+            </div>
+
+            <!-- Output Format Selector -->
+            <div id="ctrl-box-format" class="flex flex-col gap-1.5">
+              <label for="select-format" class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="ctrl_format_label">
+                Target Output Format
+              </label>
+              <select id="select-format" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E5322D] focus:border-transparent">
+                <option value="auto" data-i18n="ctrl_format_auto">Keep Original Format</option>
+                <option value="image/webp" data-i18n="ctrl_format_webp">WebP (Best for Web & SEO)</option>
+                <option value="image/jpeg" data-i18n="ctrl_format_jpeg">JPG / JPEG (Smallest photos)</option>
+                <option value="image/png" data-i18n="ctrl_format_png">PNG (Lossless / Transparency)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Conditional Resize Options Panel -->
+          <div id="ctrl-box-resize" class="hidden mt-4 pt-4 border-t border-slate-200/80">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div>
+                <label for="select-resize-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" data-i18n="ctrl_resize_mode">
+                  Resize Mode
+                </label>
+                <select id="select-resize-mode" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E5322D]">
+                  <option value="dimensions" data-i18n="ctrl_mode_dimensions">By Max Dimensions (px)</option>
+                  <option value="percent" data-i18n="ctrl_mode_percent">By Percentage (%)</option>
+                </select>
+              </div>
+
+              <!-- Pixel Dimension Inputs -->
+              <div id="group-resize-dimensions" class="sm:col-span-2 grid grid-cols-2 gap-3">
+                <div>
+                  <label for="input-max-width" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="ctrl_max_width">Max Width (px)</label>
+                  <input id="input-max-width" type="number" min="16" max="10000" value="1280" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E5322D]" />
+                </div>
+                <div>
+                  <label for="input-max-height" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="ctrl_max_height">Max Height (px)</label>
+                  <input id="input-max-height" type="number" min="16" max="10000" value="1280" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E5322D]" />
+                </div>
+              </div>
+
+              <!-- Percentage Input -->
+              <div id="group-resize-percent" class="hidden sm:col-span-2">
+                <div class="flex justify-between items-center mb-1">
+                  <label for="input-scale-percent" class="text-xs font-semibold text-slate-600" data-i18n="ctrl_scale_percent">Scale Percentage</label>
+                  <span id="label-scale-val" class="text-xs font-bold text-[#E5322D]">50%</span>
+                </div>
+                <input id="input-scale-percent" type="range" min="10" max="100" step="5" value="50" class="w-full" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span data-i18n="ctrl_maintain_aspect">Locked aspect ratio (prevents stretching)</span>
+              </span>
+              <button type="button" id="btn-reprocess" class="text-xs font-bold text-[#E5322D] hover:underline" data-i18n="btn_reprocess">
+                Apply Settings to All
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LARGE DRAG & DROP AREA -->
+        <section aria-label="Upload Dropzone">
+          <div id="dropzone-area" class="group relative bg-white hover:bg-red-50/20 border-2 border-dashed border-[#E5322D]/60 hover:border-[#E5322D] rounded-3xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 shadow-sm">
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden" />
+
+            <!-- Animated Icon Circle -->
+            <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-[#FFF5F5] border border-[#FED7D7] flex items-center justify-center text-[#E5322D] group-hover:scale-110 transition-transform shadow-xs">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2" data-i18n-html="drop_title">
+              Drop your images here, or <span class="text-[#E5322D] underline">browse files</span>
+            </h2>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-6" data-i18n="drop_subtitle">
+              Supports batch processing of JPG, PNG, and WebP (Up to 50MB per image)
+            </p>
+
+            <button type="button" id="btn-select-files" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-extrabold bg-[#E5322D] hover:bg-[#C8231E] text-white shadow-md hover:shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span data-i18n="drop_cta">Select Images</span>
+            </button>
+
+            <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400 font-medium">
+              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span data-i18n="drop_security_note">Your files never leave your device. Processed locally via HTML5 Canvas.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROCESSED IMAGES QUEUE & BULK ZIP DOWNLOAD -->
+        <section id="results-section" aria-label="Processed Images" class="hidden mt-6 bg-slate-100/80 rounded-3xl p-4 sm:p-6 border border-slate-200/90">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="results_heading">Processed Images</h3>
+              <p id="total-savings-badge" class="text-xs font-semibold text-slate-600 mt-0.5">Total saved: 0 KB (0%)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-add-more" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition-all" data-i18n="btn_add_more">
+                Add More
+              </button>
+              <button type="button" id="btn-clear-all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-300 transition-all" data-i18n="btn_clear_all">
+                Clear All
+              </button>
+              <button type="button" id="btn-download-zip" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-all">
+                <svg class="w-4 h-4 text-[#E5322D]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+                <span data-i18n="btn_download_zip">Download All (.ZIP)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic List Container -->
+          <div id="image-list" class="space-y-3 max-h-[460px] overflow-y-auto custom-scrollbar pr-1"></div>
+        </section>
+
+        <!-- ==================================================================
+             ADSENSE PLACEHOLDER #1: Horizontal Banner Below Download Area
+             ================================================================== -->
+        <div class="my-8">
+          <!-- Espacio Anuncio AdSense -->
+          <div class="ad-slot w-full min-h-[100px] sm:min-h-[90px] p-4">
+            <span class="ad-badge">AdSense</span>
+            <p class="text-xs font-semibold text-slate-500" data-i18n="ad_label">Advertisement — Google AdSense</p>
+            <p class="text-[11px] text-slate-400" data-i18n="ad_leaderboard_desc">Responsive Leaderboard Banner (728×90 / 320×100)</p>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             SEO SECTION 1: HOW LOVEMYPIC WORKS IN 3 STEPS
+             ================================================================== -->
+        <section class="py-10 border-t border-slate-200/80">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#E5322D]" data-i18n="how_badge">SIMPLE & INSTANT WORKFLOW</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n-html="how_title">How <span translate="no" class="notranslate">LoveMyPic</span> Works in 3 Easy Steps</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="how_subtitle">No account registration, no watermarks, and no waiting in server queues.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="w-11 h-11 rounded-xl bg-red-50 text-[#E5322D] flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+              <h3 class="text-base font-extrabold text-slate-900 mb-2" data-i18n="step1_title">1. Select or Drag Images</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1_desc">
+                Choose multiple JPG, PNG, or WebP files from your computer or mobile phone and drop them into the tool.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="w-11 h-11 rounded-xl bg-red-50 text-[#E5322D] flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+              <h3 class="text-base font-extrabold text-slate-900 mb-2" data-i18n="step2_title">2. Instant Browser Magic</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2_desc">
+                Our HTML5 Canvas engine compresses, converts, or resizes your photos locally using your device's hardware.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="w-11 h-11 rounded-xl bg-red-50 text-[#E5322D] flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+              <h3 class="text-base font-extrabold text-slate-900 mb-2" data-i18n="step3_title">3. Download Individual or ZIP</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3_desc">
+                Inspect the exact file size savings and download your optimized images individually or packaged in a single ZIP file.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             SEO SECTION 2: BENEFITS FOR WEB, E-COMMERCE & SOCIAL MEDIA
+             ================================================================== -->
+        <section class="py-10 border-t border-slate-200/80">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#E5322D]" data-i18n="ben_badge">WHY OPTIMIZE IMAGES?</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="ben_title">Supercharge Your Website, Store & Social Media</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n-html="ben_subtitle">Unoptimized images are the #1 cause of slow websites and high bounce rates. <span translate="no" class="notranslate">LoveMyPic</span> solves this instantly.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="ben1_title">Higher Google SEO & Core Web Vitals</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ben1_desc">
+                  Faster Largest Contentful Paint (LCP) directly improves your Google search rankings and mobile user experience.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="ben2_title">Boost E-Commerce Conversions</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ben2_desc">
+                  Shopify, WooCommerce, and Amazon product pages load 3x faster with WebP images, reducing cart abandonment.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="ben3_title">100% Privacy & Zero Cloud Uploads</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ben3_desc">
+                  Unlike traditional tools, your confidential photos and client assets are never uploaded to any external server.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-1" data-i18n="ben4_title">Save Bandwidth & Storage Costs</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ben4_desc">
+                  Cut hosting bandwidth usage and email attachment sizes by up to 80% without noticeable quality degradation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             ADSENSE PLACEHOLDER #3: In-Content Block Between Informational Sections
+             ================================================================== -->
+        <div class="my-6">
+          <!-- Espacio Anuncio AdSense -->
+          <div class="ad-slot w-full min-h-[180px] p-4">
+            <span class="ad-badge">AdSense</span>
+            <p class="text-xs font-semibold text-slate-500" data-i18n="ad_label">Advertisement — Google AdSense</p>
+            <p class="text-[11px] text-slate-400" data-i18n="ad_infeed_desc">In-Article Responsive Ad Unit (Fluid / 336×280)</p>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             SEO SECTION 3: INTERACTIVE FAQ ACCORDION
+             ================================================================== -->
+        <section class="py-10 border-t border-slate-200/80">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#E5322D]" data-i18n="faq_badge">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n-html="faq_title">Everything You Need to Know About Image Optimization</h2>
+          </div>
+
+          <div class="space-y-3 max-w-3xl mx-auto">
+            <!-- FAQ Item 1 -->
+            <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 open:shadow-xs transition-all" open>
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-base">
+                <span data-i18n-html="faq1_q">Is <span translate="no" class="notranslate">LoveMyPic</span> completely free to use?</span>
+                <span class="ml-4 text-[#E5322D] group-open:rotate-180 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed" data-i18n-html="faq1_a">
+                Yes! <span translate="no" class="notranslate">LoveMyPic</span> is 100% free with no hidden paywalls, daily limits, or watermarks. You can compress, convert, and resize as many images as you need.
+              </p>
+            </details>
+
+            <!-- FAQ Item 2 -->
+            <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 open:shadow-xs transition-all">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-base">
+                <span data-i18n="faq2_q">Are my images uploaded to a server?</span>
+                <span class="ml-4 text-[#E5322D] group-open:rotate-180 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed" data-i18n-html="faq2_a">
+                No. <span translate="no" class="notranslate">LoveMyPic</span> runs entirely inside your web browser using HTML5 Canvas and Web Workers. Your images never leave your computer or phone, guaranteeing maximum privacy and instant speed.
+              </p>
+            </details>
+
+            <!-- FAQ Item 3 -->
+            <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 open:shadow-xs transition-all">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-base">
+                <span data-i18n="faq3_q">Why should I convert my images to WebP?</span>
+                <span class="ml-4 text-[#E5322D] group-open:rotate-180 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed" data-i18n="faq3_a">
+                WebP is a modern image format developed by Google that provides superior lossless and lossy compression. WebP reduces file size by up to 35% compared to JPG and between 50% and 80% compared to PNG while maintaining transparency and visual quality.
+              </p>
+            </details>
+
+            <!-- FAQ Item 4 -->
+            <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 open:shadow-xs transition-all">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-base">
+                <span data-i18n="faq4_q">Does compressing images reduce their visual quality?</span>
+                <span class="ml-4 text-[#E5322D] group-open:rotate-180 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed" data-i18n="faq4_a">
+                At our default 80% smart quality setting, compression removes redundant metadata and optimizes color quantization with virtually zero visible difference to the human eye.
+              </p>
+            </details>
+
+            <!-- FAQ Item 5 -->
+            <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 open:shadow-xs transition-all">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-base">
+                <span data-i18n="faq5_q">Can I process multiple images at the same time?</span>
+                <span class="ml-4 text-[#E5322D] group-open:rotate-180 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed" data-i18n="faq5_a">
+                Absolutely. You can drag and drop dozens of images at once and download all optimized results together with a single click using our built-in ZIP archiver.
+              </p>
+            </details>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR ADSENSE (Desktop Only - Non-intrusive) -->
+      <aside class="hidden xl:block sticky top-24">
+        <!-- Espacio Anuncio AdSense -->
+        <div class="ad-slot w-full min-h-[600px] p-3">
+          <span class="ad-badge">AdSense</span>
+          <p class="text-xs font-semibold text-slate-500" data-i18n="ad_label">Advertisement — Google AdSense</p>
+          <p class="text-[11px] text-slate-400 mt-1" data-i18n="ad_sidebar_desc">Skyscraper Ad Unit (160×600)</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER WITH MANDATORY ADSENSE LEGAL PAGES
+       ======================================================================== -->
+  <footer class="bg-white border-t border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand Column -->
+        <div class="md:col-span-2">
+          <a href="index.html" translate="no" class="notranslate flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#E5322D] flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M12 15.5C12 15.5 8.5 13.2 8.5 10.9C8.5 9.6 9.5 8.7 10.7 8.7C11.4 8.7 12 9.1 12 9.7C12 9.1 12.6 8.7 13.3 8.7C14.5 8.7 15.5 9.6 15.5 10.9C15.5 13.2 12 15.5 12 15.5Z" fill="currentColor" />
+              </svg>
+            </div>
+            <span translate="no" class="notranslate text-lg font-extrabold text-slate-900">Love<span class="text-[#E5322D]">MyPic</span></span>
+          </a>
+          <p class="mt-3 text-sm text-slate-500 max-w-md leading-relaxed" data-i18n="footer_tagline">
+            Made with ❤️ for creators, developers, marketers, and e-commerce owners worldwide. 100% in-browser image optimization.
+          </p>
+        </div>
+
+        <!-- Quick Tools Links -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-3" data-i18n="footer_tools_title">Quick Tools</h4>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li><a href="#top" onclick="window.loveMyPicApp && window.loveMyPicApp.setTool('compress')" class="hover:text-[#E5322D] transition-colors" data-i18n="nav_compress">Compress Image</a></li>
+            <li><a href="#top" onclick="window.loveMyPicApp && window.loveMyPicApp.setTool('convert')" class="hover:text-[#E5322D] transition-colors" data-i18n="nav_convert">Convert to WebP</a></li>
+            <li><a href="#top" onclick="window.loveMyPicApp && window.loveMyPicApp.setTool('resize')" class="hover:text-[#E5322D] transition-colors" data-i18n="nav_resize">Resize Image</a></li>
+          </ul>
+        </div>
+
+        <!-- Mandatory AdSense Legal Pages -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-3" data-i18n="footer_legal_title">Company & Legal</h4>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li><a href="privacy.html" class="hover:text-[#E5322D] transition-colors" data-i18n="footer_link_privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" class="hover:text-[#E5322D] transition-colors" data-i18n="footer_link_terms">Terms & Conditions</a></li>
+            <li><a href="about.html" class="hover:text-[#E5322D] transition-colors" data-i18n="footer_link_about">About Us</a></li>
+            <li><a href="contact.html" class="hover:text-[#E5322D] transition-colors" data-i18n="footer_link_contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p data-i18n-html="footer_copyright">© 2026 <span translate="no" class="notranslate">LoveMyPic.com</span>. All rights reserved. Zero-Upload Client-Side Architecture.</p>
+        <div class="flex items-center gap-4">
+          <a href="sitemap.xml" class="hover:text-slate-600">Sitemap</a>
+          <a href="robots.txt" class="hover:text-slate-600">Robots.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side Libraries: JSZip & browser-image-compression -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
