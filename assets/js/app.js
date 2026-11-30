@@ -471,6 +471,11 @@ class LoveMyPicApp {
   }
 
   async downloadAllZip() {
+    // Smartlink Adsterra trigger (once per session)
+    if (typeof triggerAdsterraDirectLink === "function") {
+      triggerAdsterraDirectLink();
+    }
+
     const readyItems = this.items.filter((i) => i.status === "done" && i.processedBlob);
     if (readyItems.length === 0 || !window.JSZip) return;
 
@@ -610,6 +615,28 @@ class LoveMyPicApp {
   }
 }
 
+/**
+ * Adsterra Direct Link (Smartlink) Trigger
+ * Opens the monetization link in a new tab exactly once per session
+ * on user download actions without interrupting or delaying file downloads.
+ */
+function triggerAdsterraDirectLink() {
+  try {
+    const DIRECT_LINK_KEY = "lovemypic_direct_link_opened";
+    if (!sessionStorage.getItem(DIRECT_LINK_KEY)) {
+      sessionStorage.setItem(DIRECT_LINK_KEY, "true");
+      window.open(
+        "https://asiafilm.org/4/bba786988ca90bd96b703962591547b4",
+        "_blank",
+        "noopener"
+      );
+    }
+  } catch (err) {
+    // Graceful fallback for restricted browsing modes or blocked storage
+  }
+}
+window.triggerAdsterraDirectLink = triggerAdsterraDirectLink;
+
 document.addEventListener("DOMContentLoaded", () => {
   if (window.i18n) {
     window.i18n.init();
@@ -617,4 +644,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("dropzone-area")) {
     window.loveMyPicApp = new LoveMyPicApp();
   }
+
+  // Delegated listener for download triggers (single image, ZIP, QR code PNG/SVG, etc.)
+  document.addEventListener("click", (e) => {
+    const downloadEl = e.target.closest(
+      'a[download], [download], #btn-download-zip, [data-download-trigger], .btn-download, .download-trigger'
+    );
+    if (downloadEl) {
+      triggerAdsterraDirectLink();
+    }
+  });
 });
