@@ -9,7 +9,8 @@
 
 class LoveMyPicApp {
   constructor() {
-    this.activeTool = "compress"; // 'compress' | 'convert' | 'resize'
+    const defaultTool = document.body.dataset.defaultTool || "compress";
+    this.activeTool = defaultTool; // 'compress' | 'convert' | 'resize'
     this.items = []; // Array of { id, file, originalUrl, originalSize, width, height, processedBlob, processedUrl, processedSize, outWidth, outHeight, outputExt, status }
     this.counter = 0;
     this.processingVersion = 0;
@@ -17,7 +18,11 @@ class LoveMyPicApp {
     this.initDOMReferences();
     this.syncInitialControls();
     this.bindEvents();
-    this.setTool("compress");
+    this.setTool(defaultTool);
+
+    if (document.body.dataset.defaultFormat && this.formatSelect) {
+      this.formatSelect.value = document.body.dataset.defaultFormat;
+    }
   }
 
   syncInitialControls() {
@@ -225,6 +230,7 @@ class LoveMyPicApp {
 
   updateHeroCopy() {
     if (!window.i18n) return;
+    if (document.body.dataset.page && document.body.dataset.page !== "home") return;
     const t = (k) => window.i18n.t(k);
 
     if (this.activeTool === "compress") {

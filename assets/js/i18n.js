@@ -13,6 +13,12 @@ const TRANSLATIONS = {
     nav_compress: "Compress Image",
     nav_convert: "Convert to WebP",
     nav_resize: "Resize Image",
+    nav_more_tools: "Specialized Tools",
+    nav_compress_jpg: "Compress JPG",
+    nav_png_to_webp: "PNG to WebP",
+    nav_resize_social: "Resize for Social",
+    nav_ecommerce: "E-Commerce Optimizer",
+    footer_specialized_title: "Specialized Tools",
     privacy_pill: "100% Client-Side Privacy",
 
     // Hero dynamic content per tool
@@ -127,6 +133,12 @@ const TRANSLATIONS = {
     nav_compress: "Comprimir Imagen",
     nav_convert: "Convertir a WebP",
     nav_resize: "Redimensionar",
+    nav_more_tools: "Herramientas Especializadas",
+    nav_compress_jpg: "Comprimir JPG",
+    nav_png_to_webp: "PNG a WebP",
+    nav_resize_social: "Redimensionar para Redes",
+    nav_ecommerce: "Optimizar para Tiendas",
+    footer_specialized_title: "Herramientas Especializadas",
     privacy_pill: "100% Privado en tu Navegador",
 
     // Hero dynamic content per tool
@@ -244,7 +256,7 @@ class I18nManager {
 
   t(key) {
     const dict = TRANSLATIONS[this.currentLang] || TRANSLATIONS.en;
-    return dict[key] || TRANSLATIONS.en[key] || key;
+    return dict[key] || TRANSLATIONS.en[key] || "";
   }
 
   setLanguage(lang) {
